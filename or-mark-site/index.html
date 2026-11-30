@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אור מרק</title>
+<meta name="description" content="אור מרק – סרטוני AI, בניית אתרים וסדנאות AI. 14 שנות ניסיון טכני ב-Support, QA ואינטגרציות. בואו להיכנס לבית.">
+<meta property="og:title" content="אור מרק · Or Mark">
+<meta property="og:description" content="סרטוני AI, אתרים וסדנאות – תיק העבודות שלי בבית תלת-ממדי.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121214'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%2386cfc2'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet luxury: an architect's render of a home at night – calm, warm, confident
+   IDEA Or's modern villa on the evening she invited everyone in; each room is a chapter of her work
+   PICTURE full-screen 3D villa: glass doors slide open, camera glides room to room; Toy as a black ceramic sculpture
+   COLOUR graphite night, walnut, warm white light, deep pool teal; mint for links, brass only in the 3D
+   TYPE Frank Ruhl Libre display + Heebo text (Hebrew + Latin)
+   LAYOUT canvas fixed behind; one dark glass card per room on the side away from the room; on phones the card sits low */
+:root{color-scheme:dark;--ink:#f2ede6;--muted:#b9b0a6;--card:rgba(20,20,22,.74);--line:rgba(255,255,255,.1);--mint:#86cfc2;--brass:#d2ab72}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#121214;color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+html[lang=he] [data-l=en],html[lang=en] [data-l=he]{display:none!important}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px max(4vw,16px);background:linear-gradient(rgba(10,10,12,.72),rgba(10,10,12,0));color:#fff}
+.logo{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:23px;color:#fff;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;opacity:.72}
+nav a:hover,nav a.on{opacity:1;background:rgba(255,255,255,.12)}
+#lang{min-height:40px;min-width:52px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;font:500 15px Heebo,sans-serif;cursor:pointer}
+#lang:focus-visible,nav a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+main{position:relative;z-index:2;pointer-events:none}
+.room{min-height:100svh;display:flex;align-items:center;padding:100px max(5vw,16px) 56px;pointer-events:none}
+.panel{pointer-events:auto;width:min(470px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.room[data-side=right] .panel{margin-left:auto}
+.room[data-side=left] .panel{margin-right:auto}
+.where{display:inline-block;font-weight:500;font-size:14px;color:var(--mint);background:rgba(134,207,194,.12);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+h1,h2{font-family:"Frank Ruhl Libre",serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(50px,8vw,78px)}
+h2{font-size:clamp(32px,4.4vw,44px)}
+h3{font-size:18px;font-weight:700;margin:0 0 4px}
+p{margin:0 0 12px}
+a{color:var(--mint)}
+.lead{font-size:20px}
+.small{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:34px;color:var(--mint);line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.tl{list-style:none;margin:14px 0;padding:0}
+.tl li{position:relative;padding-inline-start:22px;margin-bottom:10px;color:var(--muted)}
+.tl li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+.tl li::after{content:"";position:absolute;inset-inline-start:6px;top:21px;bottom:-14px;width:1px;background:rgba(255,255,255,.16)}
+.tl li:last-child::after{display:none}
+.tl b{display:block;color:var(--ink)}
+.pts{margin:2px 0 0;padding-inline-start:16px;font-size:15px}
+.pts li{margin:1px 0;padding:0}
+.pts li::before,.pts li::after{display:none}
+.work,.quote{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.work a{font-weight:700}
+.work p{color:var(--muted)}
+.tag{display:inline-block;font-size:13px;background:rgba(255,255,255,.08);border-radius:999px;padding:2px 10px;margin:4px 0 0 4px}
+.story{border-inline-start:2px solid var(--brass);padding:2px 14px;margin:12px 0}
+.story p{margin:4px 0}
+.quote p{font-size:16px;margin-bottom:6px}
+.quote cite{font-style:normal;font-weight:700;font-size:14px;color:var(--mint)}
+.quote summary{cursor:pointer;font-size:14px;color:var(--muted);margin-top:8px;min-height:32px}
+.quote details p{font-size:15px;color:var(--muted)}
+.slot{border:1px dashed rgba(255,255,255,.25);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:15px;margin:12px 0}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.svc div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px}
+.svc b{display:block;color:var(--ink)}
+.svc span{font-size:14px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--mint);color:#0f1a18;font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--mint);border:1px solid var(--mint)}
+.hint{margin-top:18px;font-weight:500;color:var(--mint);display:flex;align-items:center;gap:10px}
+.hint i{display:inline-block;width:18px;height:28px;border:1.5px solid var(--mint);border-radius:10px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--mint);animation:dot 1.6s infinite}
+@keyframes dot{0%{opacity:0;transform:translateY(-2px)}50%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+footer{position:relative;z-index:2;text-align:center;color:var(--muted);padding:22px 16px 30px;font-size:14px}
+#loader{position:fixed;inset:0;z-index:9;background:#121214;display:grid;place-items:center;color:#fff;font-family:"Frank Ruhl Libre",serif;font-size:22px;transition:opacity 1s}
+#loader.gone{opacity:0;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:2px;margin-top:6px}
+button.btn{border:0;font:700 16px Heebo,sans-serif;cursor:pointer}
+.btn.play{margin-top:6px}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(5,5,7,.86);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mbox{position:relative;height:min(88svh,900px);aspect-ratio:9/16;max-width:100%}
+.mbox.land{height:auto;width:min(92vw,1200px);aspect-ratio:16/9}
+.mbox video{width:100%;height:100%;border-radius:16px;background:#000;display:block}
+#mclose{position:absolute;top:-6px;inset-inline-end:-56px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:700px){#mclose{inset-inline-end:8px;top:8px}}
+#dots{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:6px}
+#dots button{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 6px;background:none;border:0;cursor:pointer;color:#fff;font:500 14px Heebo,sans-serif;direction:ltr}
+#dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);transition:.25s}
+#dots button>span{opacity:0;transform:translateX(-4px);transition:.2s;background:rgba(20,20,22,.8);padding:3px 10px;border-radius:999px;white-space:nowrap}
+#dots button:hover>span,#dots button:focus-visible>span{opacity:1;transform:none}
+#dots button.on i{background:var(--mint);border-color:var(--mint);transform:scale(1.35);box-shadow:0 0 12px var(--mint)}
+#dots button:focus-visible{outline:2px solid var(--mint);border-radius:8px}
+#next{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(134,207,194,.6);background:rgba(20,20,22,.7);backdrop-filter:blur(10px);color:var(--mint);font:500 15px Heebo,sans-serif;cursor:pointer;transition:opacity .3s}
+#next b{font-size:18px;animation:bob 1.8s infinite}
+#next.gone{opacity:0;pointer-events:none}
+#next:hover{background:rgba(134,207,194,.18)}
+#next:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@keyframes bob{50%{transform:translateY(3px)}}
+.room{padding-left:max(5vw,64px)}
+body.hot{cursor:pointer}
+@media(max-width:820px){nav{display:none}}
+@media(max-width:700px){#dots{display:none}#next{top:70px;bottom:auto}.room{padding-left:12px}}
+@media(max-width:700px){
+ .room{align-items:flex-end;padding:80px 12px 20px}
+ .room .panel,.room[data-side] .panel{margin:0 auto;padding:22px 18px 18px;background:rgba(18,18,20,.9)}
+ .lead{font-size:18px}
+ .svc{grid-template-columns:minmax(0,1fr)}
+ .stat b{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint i::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="loader"><span data-l="he">מדליקה את האורות…</span><span data-l="en">Turning the lights on…</span></div>
+
+<header>
+  <a class="logo" href="#home"><span data-l="he">אור מרק</span><span data-l="en">Or Mark</span></a>
+  <nav id="nav">
+    <a href="#about"><span data-l="he">סלון</span><span data-l="en">Living room</span></a>
+    <a href="#cinema"><span data-l="he">קולנוע</span><span data-l="en">Cinema</span></a>
+    <a href="#workshop"><span data-l="he">חדר עבודה</span><span data-l="en">Workshop</span></a>
+    <a href="#table"><span data-l="he">שולחן</span><span data-l="en">The table</span></a>
+    <a href="#contact"><span data-l="he">קפה</span><span data-l="en">Coffee</span></a>
+  </nav>
+  <button id="lang" type="button" aria-label="Switch language">EN</button>
+</header>
+
+<nav id="dots" aria-label="Rooms"><button type="button" data-i="0" aria-label="כניסה / Entrance"><i></i><span><span data-l="he">כניסה</span><span data-l="en">Entrance</span></span></button><button type="button" data-i="1" aria-label="סלון / Living room"><i></i><span><span data-l="he">סלון</span><span data-l="en">Living room</span></span></button><button type="button" data-i="2" aria-label="קולנוע / Cinema"><i></i><span><span data-l="he">קולנוע</span><span data-l="en">Cinema</span></span></button><button type="button" data-i="3" aria-label="חדר עבודה / Workshop"><i></i><span><span data-l="he">חדר עבודה</span><span data-l="en">Workshop</span></span></button><button type="button" data-i="4" aria-label="שולחן / The table"><i></i><span><span data-l="he">שולחן</span><span data-l="en">The table</span></span></button><button type="button" data-i="5" aria-label="קפה / Coffee"><i></i><span><span data-l="he">קפה</span><span data-l="en">Coffee</span></span></button></nav>
+<button id="next" type="button"><span data-l="he">לחדר הבא</span><span data-l="en">Next room</span><b>↓</b></button>
+<main>
+  <section class="room" id="home" data-side="right">
+    <div class="panel">
+      <h1><span data-l="he">אור מרק</span><span data-l="en">Or Mark</span></h1>
+      <p class="lead" data-l="he">סרטוני AI, אתרים וסדנאות – עם כמעט 20 שנה של ניסיון בפרויקטים, באנשים ובטכנולוגיה.</p>
+      <p class="lead" data-l="en">AI video, websites and workshops – backed by almost 20 years of projects, people and technology.</p>
+      <p data-l="he">הדלת פתוחה. תיכנסו, תסתובבו בבית, ובסוף נשתה קפה.</p>
+      <p data-l="en">The door's open. Come in, look around, and we'll finish with coffee.</p>
+      <div class="hint"><i></i><span data-l="he">גללו כדי להיכנס</span><span data-l="en">Scroll to come in</span></div>
+    </div>
+  </section>
+
+  <section class="room" id="about" data-side="right">
+    <div class="panel">
+      <span class="where"><span data-l="he">הסלון</span><span data-l="en">The living room</span></span>
+      <h2><span data-l="he">נעים מאוד, אני אור</span><span data-l="en">Nice to meet you, I'm Or</span></h2>
+      <p data-l="he">הבסיס שלי הוא Support טכני מתקדם ו-QA: חקירת תקלות מורכבות, אינטגרציות והובלת פרויקטים יחד עם צוותי מוצר ופיתוח. היום אני לוקחת את כל זה לעולם ה-AI – בונה, יוצרת ומלמדת.</p>
+      <p data-l="en">My foundation is advanced technical Support and QA: investigating complex issues, integrations and leading projects alongside Product and R&amp;D teams. Today I bring all of it into AI – building, creating and teaching.</p>
+      <div class="stats">
+        <div class="stat"><b>14</b><span data-l="he">שנות ניסיון טכני</span><span data-l="en">years in tech roles</span></div>
+        <div class="stat"><b>15</b><span data-l="he">אנשי צוות שהובלתי</span><span data-l="en">people on the team I led</span></div>
+        <div class="stat"><b>3</b><span data-l="he">שפות: עברית, רוסית, אנגלית</span><span data-l="en">languages: HE, RU, EN</span></div>
+      </div>
+      <ul class="tl">
+        <li><b data-l="he">חיל הים · 2012–2016</b><b data-l="en">Israeli Navy · 2012–2016</b><ul class="pts"><li><span data-l="he">מהנדסת אינטגרציה וקצינת פרויקטים</span><span data-l="en">Integration Engineer &amp; Project Officer</span></li><li><span data-l="he">הובלת מבצוע מערכות לחימה, כולל ניסויי ירי</span><span data-l="en">Led combat systems to full operation, incl. live-fire trials</span></li><li><span data-l="he">מעבדות אינטגרציה, אנליזות MATLAB ובדיקות FAT/HAT/SAT</span><span data-l="en">Integration labs, MATLAB analyses, FAT/HAT/SAT testing</span></li><li><span data-l="he">לו"ז, רכש, משאבים וניהול סיכונים</span><span data-l="en">Schedules, procurement, resources and risk</span></li></ul></li>
+        <li><b data-l="he">אלביט מערכות · 2016–2021</b><b data-l="en">Elbit Systems · 2016–2021</b><ul class="pts"><li><span data-l="he">ראש צוות QA Embedded ו-DevOps (15 אנשים)</span><span data-l="en">Embedded QA &amp; DevOps team lead (15 people)</span></li><li><span data-l="he">Support Engineer Tier 3 בחטיבת הסייבר</span><span data-l="en">Tier 3 Support Engineer, Cyber Division</span></li><li><span data-l="he">הטמעת פתרונות אצל לקוחות ב-4 יבשות</span><span data-l="en">Deployments at customer sites on 4 continents</span></li></ul></li>
+        <li><b>Pic-Time · 2021–2026</b><ul class="pts"><li><span data-l="he">Support Engineer בסביבת SaaS</span><span data-l="en">Support Engineer in a SaaS platform</span></li><li><span data-l="he">SQL, MongoDB, APIs ו-Webhooks</span><span data-l="en">SQL, MongoDB, APIs and webhooks</span></li><li><span data-l="he">הובלת פרויקט מיגרציה מהדרישות ועד העלייה לאוויר</span><span data-l="en">Led a migration project from requirements to launch</span></li><li><span data-l="he">יזמתי אינטגרציה עם אינסטגרם דרך Meta</span><span data-l="en">Initiated an Instagram integration via Meta</span></li></ul></li>
+        <li><b data-l="he">היום</b><b data-l="en">Today</b><ul class="pts"><li><span data-l="he">בונה אתרים ומוצרים עם Claude Code</span><span data-l="en">Building sites and products with Claude Code</span></li><li><span data-l="he">לומדת Generative AI באוניברסיטה הפתוחה</span><span data-l="en">Studying Generative AI at the Open University</span></li></ul></li>
+      </ul>
+      <div class="chips"><span class="tag">SQL · MongoDB</span><span class="tag">APIs · Webhooks</span><span class="tag">JavaScript · HTML/CSS</span><span class="tag">AWS · Azure</span><span class="tag">Git · Figma · Datadog</span><span class="tag">MATLAB · Jira</span><span class="tag">Claude Code · ChatGPT · Gemini</span></div>
+      <p class="small" style="margin-top:12px" data-l="he">קורסים בחיל הים: קורס קציני ניהול פרויקטים, טכנאית אלקטרוניקה (ניווט).</p>
+      <p class="small" style="margin-top:12px" data-l="en">Navy courses: Project Management Officers course, Electronics Technician (navigation).</p>
+      <p class="small" style="margin-top:4px" data-l="he">השכלה: לימודי B.Sc. בהנדסת תעשייה וניהול (מערכות מידע), האוניברסיטה הפתוחה.</p>
+      <p class="small" style="margin-top:12px" data-l="en">Education: B.Sc. studies in Industrial Engineering &amp; Management (Information Systems), Open University of Israel.</p>
+      <div class="cta"><a class="btn alt" href="media/cv-ai.pdf" target="_blank" rel="noopener"><span data-l="he">קורות חיים · AI</span><span data-l="en">CV · AI</span></a><a class="btn alt" href="media/cv-support.pdf" target="_blank" rel="noopener"><span data-l="he">קורות חיים · Support</span><span data-l="en">CV · Support</span></a></div>
+      <p class="small" data-l="he">והפסל השחור על השטיח? זה Toy, הכלב שלי. עוד רגע תפגשו אותו שוב, על המסך.</p>
+      <p class="small" data-l="en">The black sculpture on the rug? That's Toy, my dog. You'll meet him again in a moment, on screen.</p>
+    </div>
+  </section>
+
+  <section class="room" id="cinema" data-side="left">
+    <div class="panel">
+      <span class="where"><span data-l="he">חדר הקולנוע</span><span data-l="en">The cinema</span></span>
+      <h2><span data-l="he">סרטונים ב-AI</span><span data-l="en">AI video</span></h2>
+      <p class="small" style="margin-bottom:4px"><span data-l="he">הכלים שלי:</span><span data-l="en">My tools:</span></p>
+      <div class="chips"><span class="tag">Kling AI</span><span class="tag">Higgsfield</span><span class="tag">Google Veo</span><span class="tag">Google Flow</span></div>
+      <div class="work">
+        <h3>«Той»</h3>
+        <p data-l="he">סדרת קומדיה ריאליסטית ברוסית, שנוצרה כולה ב-AI. הכוכב הוא Toy, הכלב שלי, והעלילות בהשראתו.</p>
+        <p data-l="en">A photorealistic Russian-language comedy series made entirely with AI, starring – and inspired by – my dog Toy.</p>
+      </div>
+      <div class="work">
+        <h3>My Heart of Gold</h3>
+        <p data-l="he">פלטפורמת סטרימינג שבניתי למיני-סדרות דרמה בעברית, אנגלית ורוסית, ובה אני גם מפתחת ובודקת כלי וידאו חדשים.</p>
+        <p data-l="en">A streaming platform I built for short drama series in Hebrew, English and Russian – and my lab for new video tools.</p>
+        <a href="https://myheartofgold.com" target="_blank" rel="noopener">myheartofgold.com</a>
+      </div>
+      <button class="btn play" type="button" id="playEp"><span data-l="he">▶ לצפייה בפרק 5 עם סאונד</span><span data-l="en">▶ Watch episode 5 with sound</span></button>
+    </div>
+  </section>
+
+  <section class="room" id="workshop" data-side="right">
+    <div class="panel">
+      <span class="where"><span data-l="he">חדר העבודה</span><span data-l="en">The workshop</span></span>
+      <h2><span data-l="he">אתרים וסוכנים</span><span data-l="en">Websites &amp; agents</span></h2>
+      <div class="work">
+        <h3><span data-l="he">זיכרון אחד</span><span data-l="en">Memory Is One</span></h3>
+        <p data-l="he">מיזם שנולד מניסיון אישי: מקום אחד שמרכז את כל מה שמשפחה צריכה אחרי אובדן – בירוקרטיה, בנקים, מעבר לבית אבות ומוצרי הנצחה, כמו קוד QR למצבה שפותח את סיפור החיים והתמונות.</p>
+        <p data-l="en">A venture born from personal experience: one place for everything a family faces after a loss – paperwork, banks, care homes and memorial products such as a QR code on the headstone that opens a life story and photos.</p>
+        <a href="https://memoryisone.com" target="_blank" rel="noopener">memoryisone.com</a>
+        <div><button class="btn play" type="button" id="playMio"><span data-l="he">▶ סיור קצר באתר</span><span data-l="en">▶ Quick tour of the site</span></button></div>
+      </div>
+      <div class="work">
+        <h3>My Heart of Gold</h3>
+        <p data-l="he">אפליקציית ווב מלאה: קטלוג, חיפוש, רשימה אישית, מנויים וריבוי שפות.</p>
+        <p data-l="en">A full web app: catalogue, search, personal list, subscriptions and three languages.</p>
+        <div><button class="btn play" type="button" id="playMhog"><span data-l="he">▶ סיור קצר באתר</span><span data-l="en">▶ Quick tour of the site</span></button></div>
+      </div>
+      <div class="work">
+        <h3><span data-l="he">סוכני AI</span><span data-l="en">AI agents</span></h3>
+        <p data-l="he">הרובוט הקטן על השולחן עוד לומד, כמוני. בקרוב: סוכנים שעושים עבודה אמיתית לעסקים.</p>
+        <p data-l="en">The little robot on the desk is still learning – like me. Coming soon: agents that do real work for businesses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="table" data-side="left">
+    <div class="panel">
+      <span class="where"><span data-l="he">שולחן האוכל</span><span data-l="en">The dining table</span></span>
+      <h2><span data-l="he">סביב השולחן</span><span data-l="en">Around the table</span></h2>
+      <p data-l="he">יש לי חברים מכל תקופה בחיים. כמה רגעים שמסבירים למה:</p>
+      <p data-l="en">I have friends from every chapter of my life. A few moments that explain why:</p>
+      <div class="story"><p data-l="he">המנכ"לית נתנה לי את כרטיס האשראי של החברה ואמרה: "קחי את כולם לאכול בחוץ".</p><p data-l="en">The CEO handed me the company card: "Take everyone out to eat."</p></div>
+      <div class="story"><p data-l="he">בצוות לא התחילו לאכול עד שהגעתי.</p><p data-l="en">My team wouldn't start eating until I sat down.</p></div>
+      <div class="story"><p data-l="he">הייתי היחידה שהזמינה את כל החברה לערב אצלה בבית. זה הבית הזה.</p><p data-l="en">I was the one who invited the whole company over for an evening. This is that house.</p></div>
+      <h3 style="margin-top:18px"><span data-l="he">מה אומרים עליי</span><span data-l="en">What people say</span></h3>
+      <div class="quote"><p data-l="he">"ניתן היה לסמוך עליה באופן מלא, בידיעה שכל משימה שתוטל עליה תבוצע בצורה הטובה ביותר. משלבת בין מקצועיות ללא פשרות לבין אנושיות וערכים."</p><p data-l="en">"She could be fully trusted, knowing every task she was given would be done in the best possible way. She combines uncompromising professionalism with humanity and values."</p>
+        <cite><span data-l="he">פיני בן סימון, מפקד בצה"ל</span><span data-l="en">Pini Ben Simon, IDF commander</span></cite>
+        <details><summary><span data-l="he">למכתב ההמלצה המלא</span><span data-l="en">Full recommendation letter (Hebrew)</span></summary>
+          <p>הנני להמליץ בחום על אור מרק אשר שירתה תחת פיקודי בצה"ל כחיילת ובהמשך בקבע.</p>
+          <p>לאורך תקופת שירותה הפגינה מקצועיות גבוהה, מסירות רבה ורצינות בביצוע תפקידיה. היא ביצעה את משימותיה באחריות, ביסודיות ובתחושת שליחות, תוך הקפדה על סטנדרטים מקצועיים גבוהים ועמידה ביעדים ובמשימות שהוטלו עליה.</p>
+          <p>אור תמיד בתחושת אחריות אישית ומערכתית, ביוזמה, בעצמאות וביכולת להתמודד עם אתגרים ומשימות מורכבות. ניתן היה לסמוך עליה באופן מלא, בידיעה שכל משימה שתוטל עליה תבוצע בצורה הטובה ביותר.</p>
+          <p>מעבר ליכולותיה המקצועיות, אור בלטה באישיותה הערכית, ביושרה, ביחסי אנוש מצויינים ובכבוד שהפגינה כלפי מפקדים, עמיתים ופקודים. אור מהווה דוגמה אישית, פועלת מתוך מחויבות אמיתית לארגון ולמשימה, ומשלבת בין מקצועיות ללא פשרות לבין אנושיות וערכים.</p>
+          <p>אני רואה בה אשת מקצוע איכותית, אחראית, מסורה וערכית, אשר תרמה רבות למערכת שבה שירתה, ובטוחני כי תמשיך להביא עמה את אותן תכונות ויכולות בכל מסגרת שבה תפעל בעתיד.</p>
+          <p>ממליץ עליה בחום!<br>פיני בן סימון</p>
+        </details>
+      </div>
+      <div class="quote"><p data-l="he">"אשת מקצוע רצינית, חכמה ויסודית, בעלת יכולת להבחין בין עיקר לטפל וחשיבה אנליטית מצוינת. משקיענית, אחראית ונחושה, שלא מוותרת עד שמוצאת פתרון. משלבת מקצועיות גבוהה עם מחויבות אמיתית לתוצאות."</p><p data-l="en">"A serious, smart and thorough professional who can tell what matters from what doesn't, with excellent analytical thinking. Dedicated, responsible and determined – she doesn't give up until she finds a solution. She combines high professionalism with real commitment to results."</p><cite><span data-l="he">אייל, קולגה באלביט</span><span data-l="en">Eyal, colleague at Elbit</span></cite></div>
+      <div class="quote"><p data-l="he">"מקצועית מאוד, שאפתנית ועובדת קשה."</p><p data-l="en">"Highly professional, ambitious and hard-working."</p><cite><span data-l="he">רז, קולגה ב-Pic-Time</span><span data-l="en">Raz, colleague at Pic-Time</span></cite></div>
+    </div>
+  </section>
+
+  <section class="room" id="contact" data-side="right">
+    <div class="panel">
+      <span class="where"><span data-l="he">פינת הקפה</span><span data-l="en">The coffee corner</span></span>
+      <h2><span data-l="he">הקפה עליי</span><span data-l="en">Coffee's on me</span></h2>
+      <p data-l="he">ספרו לי מה אתם צריכים, ואחזור אליכם עם רעיון ומחיר.</p>
+      <p data-l="en">Tell me what you need, and I'll come back with an idea and a quote.</p>
+      <div class="svc">
+        <div><b data-l="he">סרטוני AI</b><b data-l="en">AI video</b><span data-l="he">לעסקים, לרשתות ולמותגים</span><span data-l="en">For businesses, social and brands</span></div>
+        <div><b data-l="he">בניית אתרים</b><b data-l="en">Websites</b><span data-l="he">מהרעיון ועד שהאתר באוויר</span><span data-l="en">From idea to live site</span></div>
+        <div><b data-l="he">סדנאות</b><b data-l="en">Workshops</b><span data-l="he">וידאו ו-AI למתחילים</span><span data-l="en">AI and video for beginners</span></div>
+        <div><b data-l="he">סוכני AI</b><b data-l="en">AI agents</b><span data-l="he">בקרוב</span><span data-l="en">Coming soon</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/972549339577" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn alt" href="mailto:ormark28@gmail.com"><span data-l="he">אימייל</span><span data-l="en">Email</span></a>
+        <a class="btn alt" href="https://www.linkedin.com/in/or-mark/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="small" style="margin-top:12px"><span dir="ltr">054-933-9577</span> · <span dir="ltr">ormark28@gmail.com</span></p>
+    </div>
+  </section>
+</main>
+<div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-label="«Той» episode 5"><button id="mclose" type="button" aria-label="Close">✕</button><video id="mvid" controls playsinline preload="none"></video></div></div>
+<video id="mhog" src="media/myheartofgold.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+<video id="mio" src="media/memoryisone.mp4" muted loop playsinline preload="auto" style="display:none"></video>
+<video id="ep" src="media/toy-ep5.mp4" muted loop playsinline preload="auto" crossorigin="anonymous" style="display:none"></video>
+<footer><span data-l="he">© אור מרק · נבנה באהבה, ו-Toy השגיח</span><span data-l="en">© Or Mark · Built with love, supervised by Toy</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+{
+const root=document.documentElement;
+const langBtn=document.getElementById('lang');
+function setLang(l){root.lang=l;root.dir=l==='he'?'rtl':'ltr';langBtn.textContent=l==='he'?'EN':'עב';document.title=l==='he'?'אור מרק':'Or Mark';try{localStorage.setItem('or-lang',l)}catch(e){}}
+let saved='he';try{saved=localStorage.getItem('or-lang')||'he'}catch(e){}
+setLang(saved);
+langBtn.addEventListener('click',()=>{setLang(root.lang==='he'?'en':'he');if(window.__tex)window.__tex()});
+const loader=document.getElementById('loader');
+const done=()=>loader.classList.add('gone');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const secs=[...document.querySelectorAll('.room')];
+const navLinks=[...document.querySelectorAll('#nav a')];
+const dotBtns=[...document.querySelectorAll('#dots button')],nextBtn=document.getElementById('next');
+const goRoom=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})};
+const curRoom=()=>{let i=0;secs.forEach((s,j)=>{if(scrollY+innerHeight*.4>=s.offsetTop)i=j});return i};
+dotBtns.forEach(b=>b.addEventListener('click',()=>goRoom(+b.dataset.i)));
+nextBtn.addEventListener('click',()=>goRoom(curRoom()+1));
+function markRoom(){const i=curRoom();dotBtns.forEach((b,j)=>b.classList.toggle('on',j===i));nextBtn.classList.toggle('gone',i>=secs.length-1)}
+addEventListener('scroll',markRoom,{passive:true});markRoom();
+const ep=document.getElementById('ep'),modal=document.getElementById('modal'),mvid=document.getElementById('mvid');
+const mio=document.getElementById('mio'),mbox=modal.querySelector('.mbox');
+function openVid(src,poster,land){mvid.src=src;mvid.poster=poster;mbox.classList.toggle('land',land);modal.hidden=false;try{ep.pause();mio.pause();mhog.pause()}catch(e){}mvid.play().catch(()=>{});document.getElementById('mclose').focus()}
+const openEp=()=>openVid('media/toy-ep5.mp4','media/toy-poster.jpg',false);
+const mhog=document.getElementById('mhog');
+document.getElementById('playMhog').addEventListener('click',()=>openVid('media/myheartofgold.mp4','media/mhog-poster.jpg',true));
+document.getElementById('playMio').addEventListener('click',()=>openVid('media/memoryisone.mp4','media/mio-poster.jpg',true));
+function closeEp(){mvid.pause();modal.hidden=true}
+document.getElementById('playEp').addEventListener('click',openEp);
+document.getElementById('mclose').addEventListener('click',closeEp);
+modal.addEventListener('click',e=>{if(e.target===modal)closeEp()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeEp()});
+
+if(!window.THREE){done()}else{try{
+const T=THREE;
+const small=innerWidth<700;
+const cvs=document.getElementById('scene');
+const R=new T.WebGLRenderer({canvas:cvs,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene();
+const cam=new T.PerspectiveCamera(50,1,.05,400);
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+
+/* textures */
+function canvas(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;t.userData={c,g,draw};return t}
+const sky=canvas(4,512,(g,w,h)=>{const r=g.createLinearGradient(0,0,0,h);r.addColorStop(0,'#05070d');r.addColorStop(.55,'#121828');r.addColorStop(.8,'#2b2433');r.addColorStop(1,'#3a2c33');g.fillStyle=r;g.fillRect(0,0,w,h)});
+S.background=sky;S.fog=new T.Fog(0x141722,45,140);
+function grain(base,dark,n,rep){const t=canvas(512,512,(g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){const y=rnd()*h,a=.04+rnd()*.18,f=.005+rnd()*.02,amp=2+rnd()*6;g.strokeStyle=`rgba(${dark},${a})`;g.lineWidth=.6+rnd()*1.6;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,y+Math.sin(x*f+i)*amp);g.stroke()}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);return t}
+const walnutTex=grain('#5a3a25','25,12,6',260,1);
+const oakTex=grain('#7a5a3e','40,22,10',200,3);
+const concTex=canvas(512,512,(g,w,h)=>{g.fillStyle='#8f8a83';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=rnd();g.fillStyle=`rgba(${v>.5?255:0},${v>.5?255:0},${v>.5?255:0},${rnd()*.05})`;g.fillRect(rnd()*w,rnd()*h,2,2)}});
+concTex.wrapS=concTex.wrapT=T.RepeatWrapping;concTex.repeat.set(6,6);
+
+/* environment for reflections */
+const pm=new T.PMREMGenerator(R);const es=new T.Scene();es.background=new T.Color(0x0b0b0d);
+[[0,6,0,10,.3,10,0x4a3e33],[-8,3,-6,4,3,.3,0xffb870],[8,3,6,6,2,.3,0x3a4a70],[0,2,9,8,2,.3,0xd99a5a]].forEach(([x,y,z,w,h,d,c])=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));m.position.set(x,y,z);es.add(m)});
+S.environment=pm.fromScene(es,.04).texture;
+
+/* materials */
+const M={};
+function mat(key,make){return M[key]||(M[key]=make())}
+const lin=c=>new T.Color(c).convertSRGBToLinear();
+const std=(c,o={})=>mat('s'+c+JSON.stringify(o),()=>new T.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.7},o)));
+const WALN=mat('waln',()=>new T.MeshStandardMaterial({map:walnutTex,roughness:.45,envMapIntensity:.8}));
+const OAK=mat('oak',()=>new T.MeshStandardMaterial({map:oakTex,roughness:.6,envMapIntensity:.6}));
+const CONC=mat('conc',()=>new T.MeshStandardMaterial({map:concTex,color:lin(0x8e877e),roughness:.38,envMapIntensity:.7}));
+const WALL=std(0xcbbca9,{roughness:.95,envMapIntensity:.2}),GRAPH=std(0x2a2a2c,{roughness:.55}),BLACK=std(0x111113,{roughness:.4,metalness:.4});
+const BRASS=std(0xc9a06a,{roughness:.28,metalness:1}),STONE=std(0xd9cdb9,{roughness:.5}),MARBLE=std(0xefebe4,{roughness:.22,envMapIntensity:1.2});
+const glow=(c,i=1)=>mat('g'+c+i,()=>new T.MeshStandardMaterial({color:lin(c),emissive:lin(c),emissiveIntensity:i,roughness:1}));
+const GLASS=mat('glass',()=>new T.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,transparent:true,opacity:.1,envMapIntensity:2.2,depthWrite:false,side:T.DoubleSide}));
+const CERAMIC=mat('cer',()=>new T.MeshPhysicalMaterial({color:lin(0x0c0c0d),roughness:.32,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.4}));
+
+function mesh(geo,m,x,y,z,p=S,shadow=true){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=shadow;p.add(o);return o}
+const box=(w,h,d,m,x,y,z,p,sh)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p,sh);
+const cyl=(rt,rb,h,m,x,y,z,p,seg=40,sh)=>mesh(new T.CylinderGeometry(rt,rb,h,seg),m,x,y,z,p,sh);
+const ball=(r,m,x,y,z,p,sh)=>mesh(new T.SphereGeometry(r,40,28),m,x,y,z,p,sh);
+function light(L,x,y,z,tx,ty,tz,shadow){L.position.set(x,y,z);if(L.target){L.target.position.set(tx,ty,tz);S.add(L.target)}if(shadow){L.castShadow=true;L.shadow.mapSize.set(small?512:1024,small?512:1024);L.shadow.bias=-.0004;L.shadow.radius=4}S.add(L);return L}
+
+/* lights */
+S.add(new T.HemisphereLight(lin(0x7f8fb8),lin(0x140f0a),.1));
+light(new T.DirectionalLight(lin(0x9fb2ff),.35),-20,30,30,0,0,0);
+const warm=lin(0xffb46e);
+light(new T.SpotLight(warm,3.2,14,.85,.75,1.3),-11.3,4.1,-3,-11.3,0,-3,true);
+light(new T.SpotLight(warm,3.2,12,.8,.75,1.3),-9.2,4.1,-13.2,-9.2,0,-13.2,true);
+light(new T.SpotLight(warm,2.8,12,.85,.75,1.3),0,4.1,-14,0,0,-14,true);
+light(new T.SpotLight(warm,2.6,12,.8,.75,1.3),10.5,4.1,-13.6,10.5,0,-13.6,false);
+light(new T.PointLight(lin(0xffc890),.3,22,1.6),0,3.6,-6);
+const screenL=light(new T.PointLight(lin(0xbfd4ff),.9,9,1.6),12.6,2,-3);
+light(new T.PointLight(lin(0xffc68a),.7,8,1.6),-6,3.9,5.4);light(new T.PointLight(lin(0xffc68a),.7,8,1.6),7,3.9,5.4);
+light(new T.PointLight(lin(0x39c2c9),1.4,9,1.6),-3,-.2,9);
+
+/* exterior */
+const lawn=mesh(new T.PlaneGeometry(260,260),std(0x1b241f,{roughness:1}),0,-.06,0,S,false);lawn.rotation.x=-Math.PI/2;lawn.receiveShadow=true;
+const hill=mesh(new T.SphereGeometry(1,40,20),std(0x0e1114,{roughness:1}),10,-24,-110,S,false);hill.scale.set(120,34,30);
+const hill2=mesh(new T.SphereGeometry(1,40,20),std(0x11151a,{roughness:1}),-70,-20,-95,S,false);hill2.scale.set(90,30,30);
+const sp=[];for(let i=0;i<700;i++){const a=rnd()*Math.PI*2,e=.12+rnd()*.9;sp.push(Math.cos(a)*160*Math.cos(e),160*Math.sin(e),Math.sin(a)*160*Math.cos(e)-40)}
+const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(sp,3));S.add(new T.Points(sg,new T.PointsMaterial({color:0xfff3e0,size:.45,fog:false,transparent:true,opacity:.8})));
+box(31,.18,2.6,OAK,0,-.09,5.3);
+const pool=box(12,.02,5,mat('water',()=>new T.MeshPhysicalMaterial({color:lin(0x0b4f5c),emissive:lin(0x0b5f6c),emissiveIntensity:.55,roughness:.08,metalness:.1,envMapIntensity:1.6})),-3,-.14,9.1,S,false);
+[[12.8,.4,9.1-2.65],[12.8,.4,9.1+2.65]].forEach(([w,d,z])=>box(w,.12,d,STONE,-3,-.04,z));[-9.2,3.2].forEach(x=>box(.4,.12,5.7,STONE,x,-.04,9.1));
+for(let i=0;i<6;i++)box(1.3,.06,.7,STONE,6.2+(i%2)*.25,-.03,12.6+i*1.35);
+[[-12,7],[-12,12],[11,7.5],[11,12],[5,8],[-3,13]].forEach(([x,z])=>{cyl(.07,.07,.5,BLACK,x,.25,z,S,16);box(.1,.04,.1,glow(0xffd9a8,3),x,.47,z,S,false)});
+
+/* house shell: x -15..15, z 4..-18, H 4.2 */
+const H=4.2;
+box(30.6,.2,22.4,CONC,0,-.1,-7);
+box(.35,H,22,WALL,-15,H/2,-7);box(.35,H,22,WALL,15,H/2,-7);box(30.4,H,.35,WALL,0,H/2,-18);
+box(33.5,.5,25,GRAPH,0,H+.25,-6.8);box(33.6,.12,25.1,BLACK,0,H+.56,-6.8);
+const ceil=mesh(new T.PlaneGeometry(30,22),std(0x8f8173,{roughness:1,envMapIntensity:.1}),0,H-.01,-7,S,false);ceil.rotation.x=Math.PI/2;
+for(let x=-13;x<=13;x+=3.25)box(.18,.02,.18,glow(0xffe0b8,4),x,H+.0,5.1,S,false);
+[-7,7].forEach(x=>box(.05,.02,21,glow(0xffe6c8,2.2),x,H-.03,-7,S,false));
+/* glass front */
+const mullX=[-15,-12.5,-10,-7.5,-5,-2.6,2.6,5,7.5,10,12.5,15];
+mullX.forEach(x=>box(.07,H,.12,BLACK,x,H/2,4));box(30,.08,.14,BLACK,0,.04,4);box(30,.1,.14,BLACK,0,H-.05,4);
+[[-15,-2.6],[2.6,15]].forEach(([a,b])=>mesh(new T.PlaneGeometry(b-a,H),GLASS,(a+b)/2,H/2,4,S,false));
+const doors=[-1,1].map(s=>{const g=new T.Group();g.position.set(s*1.3,0,4.08);S.add(g);mesh(new T.PlaneGeometry(2.6,H-.1),GLASS,0,H/2,0,g,false);box(2.6,.06,.06,BLACK,0,.05,0,g);box(.06,H-.1,.06,BLACK,s*1.27,H/2,0,g);g.userData.s=s;return g});
+
+/* living (left front) */
+box(4.4,.02,5.2,std(0xa89a86,{roughness:1}),-11.2,.01,-3);
+const SOFA=std(0x3b3936,{roughness:.95});
+box(1.05,.4,4.4,SOFA,-13.75,.22,-3);box(.28,.48,4.4,SOFA,-14.15,.62,-3);
+box(.95,.14,2.15,SOFA,-13.6,.49,-4.1);box(.95,.14,2.15,SOFA,-13.6,.49,-1.9);
+box(2.4,.4,1.05,SOFA,-12.25,.22,-.28);box(2.2,.14,.95,SOFA,-12.2,.49,-.28);
+box(.55,.38,.18,std(0xc7b9a3,{roughness:1}),-14,.78,-4.6).rotation.y=.3;box(.5,.36,.16,std(0x6d7a72,{roughness:1}),-13.95,.76,-1.3).rotation.y=-.2;
+cyl(.75,.75,.34,STONE,-11.3,.17,-3.2,S,64);box(.42,.06,.3,std(0x2f4f4a),-11.4,.37,-3.35);box(.36,.05,.26,std(0xd9cdb9),-11.42,.425,-3.33);
+cyl(.16,.1,.08,BRASS,-11,.38,-2.9,S,32);
+cyl(.26,.26,.06,MARBLE,-13.6,.03,-6.1,S,40);
+const arc=new T.CatmullRomCurve3([new T.Vector3(-13.6,0,-6.1),new T.Vector3(-13.6,1.6,-6.1),new T.Vector3(-13.2,2.45,-5.4),new T.Vector3(-12.2,2.5,-4.2),new T.Vector3(-11.4,2.2,-3.4)]);
+mesh(new T.TubeGeometry(arc,60,.018,8,false),BRASS,0,0,0);
+const shade=mesh(new T.SphereGeometry(.26,32,16,0,Math.PI*2,0,Math.PI/2),mat('shade',()=>new T.MeshStandardMaterial({color:lin(0xc9a06a),metalness:1,roughness:.3,side:T.DoubleSide})),-11.4,2.12,-3.4,S,false);
+ball(.07,glow(0xfff0d0,6),-11.4,2.06,-3.4,S,false);
+light(new T.PointLight(warm,.9,6,1.6),-11.4,1.9,-3.4);
+box(.07,1.95,1.55,WALN,-14.8,2.1,-3);
+const frameTex=canvas(520,680,(g,w,h)=>{const r=g.createLinearGradient(0,0,w,h);r.addColorStop(0,'#2b2a2c');r.addColorStop(1,'#151517');g.fillStyle=r;g.fillRect(0,0,w,h);g.strokeStyle='rgba(210,171,114,.6)';g.lineWidth=2;g.strokeRect(34,34,w-68,h-68);g.fillStyle='#e9e2d8';g.textAlign='center';g.font='500 54px "Frank Ruhl Libre", serif';g.fillText(root.lang==='he'?'אור מרק':'Or Mark',w/2,h/2);g.fillStyle='rgba(233,226,216,.6)';g.font='28px Heebo, Arial';g.fillText(root.lang==='he'?'התמונה שלי · בקרוב':'Portrait · coming soon',w/2,h/2+50)});
+const photo=mesh(new T.PlaneGeometry(1.35,1.76),new T.MeshBasicMaterial({map:frameTex,toneMapped:false}),-14.76,2.1,-3,S,false);photo.rotation.y=Math.PI/2;
+/* Toy, ceramic sculpture */
+const toy=new T.Group();toy.position.set(-10.4,.02,-1.35);toy.rotation.y=-.55;toy.scale.setScalar(.48);S.add(toy);
+const body=ball(1,CERAMIC,0,.5,0,toy);body.scale.set(1.35,.5,.6);
+const head=new T.Group();head.position.set(1.32,.62,.06);head.rotation.set(0,-.25,-.12);toy.add(head);
+ball(.44,CERAMIC,0,0,0,head);const sn=ball(.24,CERAMIC,.4,-.1,0,head);sn.scale.set(1.35,.78,.9);ball(.075,BLACK,.7,-.07,0,head);
+[-1,1].forEach(s=>{const e=mesh(new T.SphereGeometry(.2,24,16),CERAMIC,-.04,.08,.36*s,head);e.scale.set(.9,1.5,.35);e.rotation.set(.5*s,0,-.35);
+ const pw=ball(.17,CERAMIC,1.55,.11,.26*s,toy);pw.scale.set(2,.55,.8);const bp=ball(.22,CERAMIC,-.8,.2,.4*s,toy);bp.scale.set(1.5,.75,.7)});
+const col=mesh(new T.TorusGeometry(.34,.035,12,40),BRASS,1.02,.62,.03,toy);col.rotation.set(.15,Math.PI/2,0);
+const tail=mesh(new T.TorusGeometry(.5,.06,12,30,Math.PI*.8),CERAMIC,-1.15,.25,.25,toy);tail.rotation.set(-Math.PI/2,0,1.6);
+
+/* cinema (right front) */
+box(4.2,.02,4,std(0x232325,{roughness:1}),11.6,.01,-3);
+box(.06,2.95,5.2,BLACK,14.8,2.0,-3);
+const scr=canvas(960,540,()=>{});
+const scrMesh=mesh(new T.PlaneGeometry(5.05,2.84),new T.MeshBasicMaterial({map:scr,toneMapped:false,color:0xdddddd}),14.76,2.0,-3,S,false);scrMesh.rotation.y=-Math.PI/2;
+box(.5,.42,4.6,WALN,14.55,.21,-3);
+const VELV=std(0x1d4945,{roughness:.9});
+box(1.05,.4,3.8,VELV,9.4,.22,-3);box(.28,.46,3.8,VELV,8.98,.62,-3);box(.95,.14,1.85,VELV,9.5,.49,-3.95);box(.95,.14,1.85,VELV,9.5,.49,-2.05);
+box(1.05,.55,.24,VELV,9.4,.42,-4.98);box(1.05,.55,.24,VELV,9.4,.42,-1.02);
+/* workshop (right back) */
+box(2.9,.05,.9,WALN,10.5,.75,-14.2);[[9.2],[11.8]].forEach(([x])=>box(.05,.75,.8,BLACK,x,.375,-14.2));
+const mons=[];
+[[9.95,'זיכרון אחד','memoryisone.com','#0b0b0d','#efe6d6'],[11.05,'My Heart of Gold','myheartofgold.com','#170d10','#e7b65c']].forEach(([x,a,b,bg,fg])=>{
+ const t=canvas(640,380,(g,w,h)=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.textAlign='center';g.font='500 64px "Frank Ruhl Libre", serif';g.fillText(a,w/2,h/2+8);g.globalAlpha=.6;g.font='26px Heebo, Arial';g.fillText(b,w/2,h/2+58);g.globalAlpha=.25;g.fillRect(60,46,w-120,2);g.globalAlpha=1});
+ box(.98,.6,.035,BLACK,x,1.18,-14.52);const m=mesh(new T.PlaneGeometry(.94,.56),new T.MeshBasicMaterial({map:t,toneMapped:false}),x,1.18,-14.5,S,false);
+ box(.04,.3,.04,BLACK,x,.92,-14.56);mons.push(t)});
+box(.7,.02,.22,GRAPH,10.5,.785,-13.95);
+const CH=std(0x2b2b2d,{roughness:.6});box(.56,.07,.54,CH,10.5,.5,-13.35);box(.52,.6,.06,CH,10.5,.86,-13.08);cyl(.03,.03,.42,BLACK,10.5,.25,-13.35,S,12);cyl(.32,.32,.03,BLACK,10.5,.03,-13.35,S,24);
+const bot=new T.Group();bot.position.set(11.9,.78,-14.15);bot.rotation.y=-.5;S.add(bot);
+const bb=ball(.09,std(0xf1efea,{roughness:.2}),0,.11,0,bot);bb.scale.set(1,1.25,1);box(.11,.045,.03,BLACK,0,.16,.075,bot);
+const eyeM=new T.MeshStandardMaterial({color:lin(0x7ff5e1),emissive:lin(0x4ff0d8),emissiveIntensity:3});[-.025,.025].forEach(x=>mesh(new T.SphereGeometry(.009,10,8),eyeM,x,.16,.092,bot,false));
+for(let s=0;s<4;s++){box(.32,.04,3.2,WALN,14.66,.9+s*.75,-12.6);let z=-14.05;while(z<-11.3){const hh=.22+rnd()*.12,ww=.04+rnd()*.05;if(rnd()<.8)box(.24,hh,ww,std([0x2f4f4a,0x8a6a4a,0xd9cdb9,0x3b3936,0x9b4a3a][Math.floor(rnd()*5)],{roughness:.9}),14.64,.92+s*.75+hh/2,z);z+=ww+.012+(rnd()<.12?.35:0)}}
+/* dining (left back) */
+box(4.3,.06,1.15,WALN,-9.2,.75,-13.2);box(.08,.72,.9,BLACK,-11,.36,-13.2);box(.08,.72,.9,BLACK,-7.4,.36,-13.2);
+const LEA=std(0x7a4a2c,{roughness:.55});
+[-10.8,-9.73,-8.67,-7.6].forEach(x=>[-1,1].forEach(s=>{const z=-13.2+s*.86;box(.46,.05,.46,LEA,x,.46,z);box(.46,.46,.035,LEA,x,.72,z+s*.22);[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]].forEach(([a,b])=>box(.025,.46,.025,BLACK,x+a,.23,z+b,S,false));
+ cyl(.15,.13,.012,std(0xf6f3ee,{roughness:.3}),x,.787,-13.2+s*.32,S,32,false)}));
+const candles=[];[-9.8,-8.6].forEach(x=>{cyl(.025,.025,.24,std(0xf4efe6),x,.9,-13.2,S,16,false);candles.push(ball(.018,glow(0xffcf80,6),x,1.035,-13.2,S,false))});
+box(2.9,.05,.1,BLACK,-9.2,2.3,-13.2);box(2.86,.012,.08,glow(0xffd7a0,4),-9.2,2.27,-13.2,S,false);[-10.4,-8].forEach(x=>cyl(.004,.004,1.9,BLACK,x,3.25,-13.2,S,6,false));
+const SLAT=new T.InstancedMesh(new T.BoxGeometry(.05,H,.07),WALN,57);SLAT.castShadow=SLAT.receiveShadow=true;const dm=new T.Object3D();for(let i=0;i<57;i++){dm.position.set(-14.8+i*.135,H/2,-8.4);dm.updateMatrix();SLAT.setMatrixAt(i,dm.matrix)}S.add(SLAT);
+/* kitchen / coffee (back centre) */
+box(10,.9,.65,WALN,0,.45,-17.5);box(10.05,.04,.68,MARBLE,0,.92,-17.5);box(10,1.5,.42,WALN,0,3.35,-17.6);box(9.9,.02,.04,glow(0xffe0b8,3),0,2.58,-17.4,S,false);
+box(.5,.5,.42,std(0x9a9a9c,{metalness:1,roughness:.25}),-1.6,1.19,-17.5);box(.5,.05,.42,BLACK,-1.6,1.46,-17.5);
+box(4.4,.88,1.1,MARBLE,0,.44,-14);box(4.5,.05,1.2,MARBLE,0,.905,-14);
+[-1.2,0,1.2].forEach(x=>{cyl(.17,.17,.03,BLACK,x,.71,-13.15,S,24);cyl(.015,.015,.7,BRASS,x,.36,-13.15,S,8);cyl(.004,.004,1.5,BLACK,x,3.45,-14,S,6,false);ball(.16,glow(0xfff1dc,2.4),x,2.6,-14,S,false)});
+const mug=cyl(.045,.04,.1,std(0xf4f1ec,{roughness:.3}),.5,.98,-13.75,S,32);const hnd=mesh(new T.TorusGeometry(.028,.008,8,16),std(0xf4f1ec,{roughness:.3}),.555,.98,-13.75);
+cyl(.04,.04,.004,std(0x4a2a18),.5,1.03,-13.75,S,24,false);
+const steam=[];for(let i=0;i<7;i++){const s=mesh(new T.SphereGeometry(.018,10,8),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25,depthWrite:false}),.5,1.05,-13.75,S,false);s.userData.o=i/7;steam.push(s)}
+cyl(.1,.08,.26,std(0x2a2a2c),1.6,1.04,-13.8,S,24);[[-.05,.2],[.07,.24],[0,.3]].forEach(([dx,h])=>{const l=ball(.09,std(0x4e6b4f,{roughness:.8}),1.6+dx,1.17+h*.5,-13.8);l.scale.set(.7,1.6,.7)});
+
+/* screen */
+const shows=[['«Той»','EPISODE 5','AI comedy · Kling'],['My Heart of Gold','SHORT DRAMA SERIES','HE · EN · RU']];
+function drawVideo(){const {g,c}=scr.userData;const w=c.width,h=c.height,vw=ep.videoWidth,vh=ep.videoHeight;
+ const cs=w/vw;g.globalAlpha=1;g.drawImage(ep,0,(h-vh*cs)/2,w,vh*cs);g.fillStyle='rgba(6,6,8,.72)';g.fillRect(0,0,w,h);
+ const k=h/vh;const dw=vw*k;g.drawImage(ep,(w-dw)/2,0,dw,h);g.fillStyle='rgba(243,237,228,.85)';g.textAlign='center';g.font='500 34px "Frank Ruhl Libre", serif';g.fillText('«Той»',(w-dw)/4,h/2);g.fillText('EP. 5',w-(w-dw)/4,h/2);scr.needsUpdate=true}
+let epOn=false,mioOn=false;
+function drawMon(i,v){const d=mons[i].userData;d.g.drawImage(v,0,0,d.c.width,d.c.height);mons[i].needsUpdate=true}
+function drawScreen(t){const {g,c}=scr.userData;const w=c.width,h=c.height;const k=Math.floor(t/6)%2;const s=shows[k];const q=(t%6)/6;
+ const r=g.createRadialGradient(w*.5,h*.55,20,w*.5,h*.55,w*.7);r.addColorStop(0,k?'#5a2430':'#1f4f4a');r.addColorStop(1,'#060607');g.fillStyle=r;g.fillRect(0,0,w,h);
+ g.fillStyle='#000';g.fillRect(0,0,w,50);g.fillRect(0,h-50,w,50);
+ g.globalAlpha=Math.min(1,q*4,(1-q)*4);g.fillStyle='#f3ede4';g.textAlign='center';g.font='500 96px "Frank Ruhl Libre", serif';g.fillText(s[0],w/2,h/2+20);
+ g.font='500 22px Heebo, Arial';g.fillStyle='rgba(243,237,228,.7)';g.fillText(s[1].split('').join(' '),w/2,h/2-70);g.fillText(s[2],w/2,h/2+80);g.globalAlpha=1;
+ g.fillStyle='rgba(255,255,255,.5)';g.fillRect(60,h-28,(w-120)*q,3);scr.needsUpdate=true}
+const redraw=t=>{const d=t.userData;d.draw(d.g,d.c.width,d.c.height);t.needsUpdate=true};
+window.__tex=()=>redraw(frameTex);
+document.fonts&&document.fonts.ready.then(()=>{redraw(frameTex);mons.forEach(redraw);drawScreen(0)});
+
+/* hotspots */
+const HS=[[0,2.2,4.3,0],[-11.3,1.3,-3,1],[13.2,2.2,-3,2],[10.5,1.6,-14.2,3],[-9.2,1.4,-13.2,4],[0,1.5,-14,5]];
+const hsTex=canvas(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);const r=g.createRadialGradient(128,128,10,128,128,120);r.addColorStop(0,'rgba(134,207,194,.55)');r.addColorStop(.45,'rgba(134,207,194,.18)');r.addColorStop(1,'rgba(134,207,194,0)');g.fillStyle=r;g.fillRect(0,0,w,h);g.lineWidth=7;g.strokeStyle='rgba(230,255,250,.95)';g.beginPath();g.arc(128,128,46,0,7);g.stroke();g.fillStyle='#e8fffb';g.beginPath();g.arc(128,128,16,0,7);g.fill()});
+const hs=HS.map(([x,y,z,i])=>{const sp=new T.Sprite(new T.SpriteMaterial({map:hsTex,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));sp.position.set(x,y,z);sp.scale.setScalar(.55);sp.renderOrder=10;sp.userData.i=i;S.add(sp);return sp});
+const ray=new T.Raycaster(),mv=new T.Vector2();let hovered=null;
+function pick(e){mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);const vis=hs.filter(h=>h.visible);const hit=ray.intersectObjects(vis)[0];return hit?hit.object:null}
+cvs.style.pointerEvents='auto';
+addEventListener('pointermove',e=>{if(e.target!==cvs){if(hovered){hovered=null;document.body.classList.remove('hot')}return}hovered=pick(e);document.body.classList.toggle('hot',!!hovered)},{passive:true});
+addEventListener('click',e=>{if(e.target!==cvs)return;const h=pick(e);if(h)goRoom(h.userData.i)});
+
+/* post */
+let comp=null,bloom=null;
+const FINAL={uniforms:{tDiffuse:{value:null},exposure:{value:.95}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'uniform sampler2D tDiffuse;uniform float exposure;varying vec2 vUv;vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}void main(){vec3 c=texture2D(tDiffuse,vUv).rgb*exposure*0.8;c=aces(c);c=pow(c,vec3(1.0/2.2));float v=smoothstep(1.15,0.35,length(vUv-0.5));gl_FragColor=vec4(c*mix(0.82,1.0,v),1.0);}'};
+if(T.EffectComposer&&T.UnrealBloomPass&&T.ShaderPass){try{comp=new T.EffectComposer(R,new T.WebGLRenderTarget(innerWidth,innerHeight,{type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat}));comp.addPass(new T.RenderPass(S,cam));bloom=new T.UnrealBloomPass(new T.Vector2(512,512),.5,.5,.9);comp.addPass(bloom);comp.addPass(new T.ShaderPass(FINAL));R.toneMapping=T.NoToneMapping}catch(e){comp=null;R.toneMapping=T.ACESFilmicToneMapping}}
+
+/* camera path */
+const K=[[[7,2.3,21],[-.5,1.9,2]],[[0,1.85,6.8],[0,1.7,0]],[[-3,2.5,1.6],[-11.6,.8,-3]],[[4.2,2,-1.2],[14.8,1.8,-3.3]],[[6,2.3,-7.6],[10.6,.95,-14]],[[-3.4,3,-6.6],[-9.4,.7,-13.2]],[[.6,2.1,-8.2],[0,1,-15.2]]];
+const V=a=>new T.Vector3(...a);const KP=K.map(k=>[V(k[0]),V(k[1])]);
+const cP=new T.Vector3(),cL=new T.Vector3(),tP=new T.Vector3(),tL=new T.Vector3();
+let mx=0,my=0,first=true;
+function progress(){const y=scrollY;const tops=secs.map(s=>s.offsetTop);let i=0;while(i<tops.length-1&&y>=tops[i+1])i++;
+ const end=i<tops.length-1?tops[i+1]:document.documentElement.scrollHeight-innerHeight;const span=end-tops[i];const f=span>0?Math.min(1,Math.max(0,(y-tops[i])/span)):0;
+ const p=i+f;navLinks.forEach((a,j)=>a.classList.toggle('on',Math.round(p)===j+1));return p<1?p*2:p+1}
+const ss=x=>x*x*(3-2*x);
+function target(k){const i=Math.min(Math.floor(k),KP.length-2);const f=ss(Math.min(1,k-i));tP.lerpVectors(KP[i][0],KP[i+1][0],f);tL.lerpVectors(KP[i][1],KP[i+1][1],f)}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<700?64:50;cam.updateProjectionMatrix();if(comp){comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h);bloom.enabled=w>=700}}
+addEventListener('resize',size);size();
+
+const clk=new T.Clock();let fr=0;
+function tick(){const t=clk.getElapsedTime();const kf=progress();target(kf);
+ if(first){cP.copy(tP);cL.copy(tL);first=false}
+ const a=reduce?1:.06;cP.lerp(tP,a);cL.lerp(tL,a);
+ cam.position.copy(cP);if(!reduce){cam.position.x+=mx*.35;cam.position.y-=my*.2}cam.lookAt(cL);
+ const op=Math.min(1,kf/.8);doors.forEach(d=>d.position.x=d.userData.s*(1.3+op*2.35));
+ const ci=Math.round(kf<2?kf/2:kf-1);hs.forEach(h=>{h.visible=h.userData.i!==ci&&h.userData.i!==0;const p=reduce?1:1+Math.sin(t*3+h.userData.i)*.12;h.scale.setScalar((h===hovered?.75:.55)*p)});
+ if(!reduce){body.scale.y=.5+Math.sin(t*1.6)*.008;eyeM.emissiveIntensity=(t%3.4<.12)?.1:3;bot.rotation.y=-.5+Math.sin(t*.6)*.35;
+  candles.forEach((c,i)=>c.scale.setScalar(1+Math.sin(t*14+i*3)*.12));screenL.intensity=.8+Math.sin(t*2.1)*.12;
+  steam.forEach(s=>{const q=(t*.3+s.userData.o)%1;s.position.set(.5+Math.sin(q*8+s.userData.o*6)*.015,1.05+q*.32,-13.75);s.scale.setScalar(.6+q*2.2);s.material.opacity=.22*(1-q)});
+  const near=kf>2.3&&kf<4.2;
+  if(near&&modal.hidden&&!epOn){epOn=true;ep.play().catch(()=>{epOn=false})}else if(!near&&epOn){epOn=false;ep.pause()}
+  const nearW=kf>3.3&&kf<5.3;
+  if(nearW&&modal.hidden&&!mioOn){mioOn=true;mio.play().catch(()=>{});mhog.play().catch(()=>{})}else if(!nearW&&mioOn){mioOn=false;mio.pause();mhog.pause()}
+  if(fr%2===1&&mioOn){if(mio.readyState>=2)drawMon(0,mio);if(mhog.readyState>=2)drawMon(1,mhog)}
+  if(fr++%2===0){if(epOn&&ep.readyState>=2)drawVideo();else drawScreen(t)}}else if(fr++===0)drawScreen(0);
+ if(comp)comp.render();else R.render(S,cam);requestAnimationFrame(tick)}
+drawScreen(0);tick();setTimeout(done,500);
+}catch(e){console.error(e);done()}}
+}
+</script>
+</body>
+</html>
